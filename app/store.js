@@ -74,7 +74,7 @@ export const store = {
   // --- mutations ------------------------------------------------------
   addTransaction({ desc, category, amount, type, date }) {
     const id = 'u' + Date.now().toString(36);
-    this.transactions.push({ id, date: date || '2026-11-27', desc, category, amount: Number(amount), type });
+    this.transactions.push({ id, date: date || '2026-11-26', desc, category, amount: Number(amount), type });
     this.emit();
     return id;
   },

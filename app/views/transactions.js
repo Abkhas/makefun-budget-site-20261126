@@ -36,7 +36,7 @@ export function renderTransactions() {
     '<section class="card"><div class="filters">' +
     '<label>Category <select id="filter-category">' + options + '</select></label>' +
     '<label>Search <input id="filter-search" type="search" placeholder="Search descriptions…" value="' + escapeAttr(filterSearch) + '"></label>' +
-    '<label>Month <select id="filter-month"><option>November 2026</option><option>October 2026</option></select></label>' +
+    '<label>Month <span class="month-only">November 2026 — the only month in this ledger</span></label>' +
     '</div>' +
     '<p class="filter-summary" id="filter-summary">' + rows.length + ' transactions · income ' + formatMoney(incomeShown) + ' · spending ' + formatMoney(spentShown) + '</p>' +
     '<div class="table-wrap"><table class="ledger"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th></tr></thead>' +
@@ -69,16 +69,8 @@ function escapeAttr(s) {
 export function bindTransactions(root) {
   const cat = root.querySelector('#filter-category');
   const search = root.querySelector('#filter-search');
-  const month = root.querySelector('#filter-month');
   if (cat) cat.addEventListener('change', () => { filterCategory = cat.value; refreshLedger(root); });
   if (search) search.addEventListener('input', () => { filterSearch = search.value; refreshLedger(root); });
-  if (month) month.addEventListener('change', () => {
-    if (month.value === 'October 2026') {
-      const note = root.querySelector('#filter-summary');
-      if (note) note.textContent = 'October 2026 is not in this household’s ledger yet — showing November 2026.';
-      month.value = 'November 2026';
-    }
-  });
   const form = root.querySelector('#add-form');
   if (form) form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -91,7 +83,7 @@ export function bindTransactions(root) {
       category: String(data.get('category')),
       amount,
       type: String(data.get('type')),
-      date: '2026-11-27',
+      date: '2026-11-26',
     });
     const note = root.querySelector('#add-note');
     if (note) note.textContent = 'Added “' + desc + '” — ' + formatMoney(amount) + '. Totals updated everywhere.';

@@ -11,11 +11,14 @@ export function renderDashboard() {
   const spent = store.spentTotal();
   const remaining = store.remaining();
   const safe = store.safeToSpend();
-  const rows = store.categoryRows();
+  // Biggest categories first; the dashboard shows the top six and links to
+  // the full twelve on the budgets page.
+  const rows = store.categoryRows().sort((a, b) => b.spent - a.spent);
+  const topRows = rows.slice(0, 6);
   const upcoming = store.upcomingBills();
-  const recent = [...store.transactions].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8);
+  const recent = [...store.transactions].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 5);
 
-  const bars = rows
+  const bars = topRows
     .map(
       (r) =>
         '<li class="cat-row">' +
@@ -52,15 +55,10 @@ export function renderDashboard() {
     )
     .join('');
 
-  const incomeList = store.incomeSources
-    .map((s) => '<li><span>' + s.source + '</span><span>' + formatMoney(s.amount) + '</span></li>')
-    .join('');
-
   return (
     '<section class="hero">' +
     '<p class="eyebrow">November 2026 · ' + store.household.name + '</p>' +
     '<h1>Your month, in balance.</h1>' +
-    '<p class="lede">Income, spending and what is left — for one household, one month, all in one place.</p>' +
     '<div class="stat-grid">' +
     '<div class="stat"><span class="stat-label">Income</span><span class="stat-num">' + formatMoney(income) + '</span><span class="stat-note">3 sources this month</span></div>' +
     '<div class="stat"><span class="stat-label">Spent</span><span class="stat-num">' + formatMoney(spent) + '</span><span class="stat-note">across 12 categories</span></div>' +
@@ -69,17 +67,19 @@ export function renderDashboard() {
     '</div>' +
     '</section>' +
     '<div class="dash-grid">' +
-    '<section class="card span-2"><h2>Where the money went</h2>' +
+    '<div class="dash-col">' +
+    '<section class="card"><h2>Where the money went</h2>' +
     '<ul class="cat-list">' + bars + '</ul>' +
-    '<p class="card-foot"><a href="#/budgets">See all budgets →</a></p></section>' +
-    '<section class="card"><h2>Income this month</h2><ul class="plain-list">' + incomeList + '</ul>' +
-    '<p class="card-foot">Total <strong>' + formatMoney(income) + '</strong></p></section>' +
+    '<p class="card-foot"><a href="#/budgets">See all 12 budgets →</a></p></section>' +
+    '<section class="card"><h2>Recent transactions</h2><ul class="txn-list">' + txns + '</ul>' +
+    '<p class="card-foot"><a href="#/transactions">Full ledger →</a></p></section>' +
+    '</div>' +
+    '<div class="dash-col">' +
     '<section class="card"><h2>Bills still due</h2><ul class="bill-list">' + bills + '</ul>' +
     '<p class="card-foot">' + upcoming.length + ' bills · ' + formatMoney(store.upcomingBillsTotal()) + ' still to pay · <a href="#/bills">All bills →</a></p></section>' +
     '<section class="card"><h2>Savings goals</h2><ul class="goal-list">' + goals + '</ul>' +
     '<p class="card-foot"><a href="#/goals">All goals →</a></p></section>' +
-    '<section class="card span-2"><h2>Recent transactions</h2><ul class="txn-list">' + txns + '</ul>' +
-    '<p class="card-foot"><a href="#/transactions">Full ledger →</a></p></section>' +
+    '</div>' +
     '</div>'
   );
 }

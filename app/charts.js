@@ -26,7 +26,7 @@ export function trendChart(trend) {
   const max = Math.max(...trend.map((t) => t.spent), 1);
   const cols = trend
     .map((t) => {
-      const h = Math.max(8, Math.round((t.spent / max) * 120));
+      const h = Math.max(8, Math.round((t.spent / max) * 150));
       const current = t.month === 'Nov' ? ' current' : '';
       return (
         '<div class="trend-col' + current + '">' +

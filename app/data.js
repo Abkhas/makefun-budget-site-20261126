@@ -71,7 +71,7 @@ export const TRANSACTIONS = [
   { id: 't39', date: '2026-11-24', desc: 'Gift — birthday present', category: 'personal', amount: 65, type: 'expense' },
   { id: 't40', date: '2026-11-25', desc: 'Gym membership — December', category: 'health', amount: 49, type: 'expense' },
   { id: 't41', date: '2026-11-26', desc: 'Rideshare — airport run', category: 'transport', amount: 52, type: 'expense' },
-  { id: 't42', date: '2026-11-27', desc: 'Bakery lunch — Harbor Bakery', category: 'dining', amount: 40, type: 'expense' },
+  { id: 't42', date: '2026-11-26', desc: 'Bakery lunch — Harbor Bakery', category: 'dining', amount: 40, type: 'expense' },
 ];
 
 // Recurring bills. Paid ones already appear in the ledger above;
